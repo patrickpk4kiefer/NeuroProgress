@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NeuroProgress — Protótipo</title>
+  <style>
+
+:root {
+  --bg: #F7FBFB;
+  --surface: #FFFFFF;
+  --surface-2: #E6F7F6;
+  --text: #1F2937;
+  --muted: #6B7280;
+  --primary: #0AA3A3;
+  --primary-2: #078989;
+  --primary-dark: #087878;
+  --accent: #7668D8;
+  --accent-soft: #F0EEFF;
+  --border: #D8EEEE;
+  --danger: #C94B5B;
+  --warning: #A36B10;
+  --shadow: 0 10px 28px rgba(10, 163, 163, .09);
+  --radius: 16px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app-shell{min-height:100vh;display:grid;grid-template-columns:245px 1fr}
+.sidebar{background:#087878;color:#fff;padding:26px 18px;display:flex;flex-direction:column;gap:28px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:12px;padding:0 8px}.brand-mark{width:42px;height:42px;border-radius:12px;background:#E6F7F6;color:#087878;display:grid;place-items:center;font-weight:800}.brand strong{display:block;font-size:17px}.brand span{display:block;font-size:12px;color:#D7F2F0;margin-top:2px}
+nav{display:grid;gap:7px}.nav-ico{width:22px;height:22px;display:inline-grid;place-items:center;font-size:18px;line-height:1;flex:0 0 22px}.btn-ico{display:inline-block;margin-right:7px;font-size:15px}.section-ico{width:34px;height:34px;border-radius:10px;background:var(--surface-2);color:var(--primary);display:inline-grid;place-items:center;margin-right:9px}.icon-accent{background:var(--accent-soft)!important;color:var(--accent)!important}.icon-primary{color:var(--primary)}.nav-item{border:0;background:transparent;color:#E7FAF8;border-radius:12px;padding:12px 14px;text-align:left;display:flex;gap:12px;align-items:center}.nav-item:hover,.nav-item.active{background:#0AA3A3;color:#fff}.sidebar-note{margin-top:auto;font-size:12px;color:#D7F2F0;line-height:1.45;padding:10px}
+.main{min-width:0}.topbar{border-bottom:1px solid rgba(216,238,238,.75);background:rgba(255,255,255,.72);backdrop-filter:blur(8px);padding:24px 34px 16px;display:flex;justify-content:space-between;align-items:center}.topbar h1{margin:0;font-size:28px}.topbar p{margin:6px 0 0;color:var(--muted)}.user-chip{display:flex;align-items:center;gap:10px;background:var(--surface);padding:9px 13px;border:1px solid var(--border);border-radius:14px}.user-chip span{display:block;color:var(--muted);font-size:12px}.avatar{width:36px;height:36px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;font-weight:700;color:var(--primary)}
+.content{padding:14px 34px 40px}.grid{display:grid;gap:18px}.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}.stat{display:flex;justify-content:space-between;align-items:flex-start}.stat .num{font-size:30px;font-weight:800}.stat .label{color:var(--muted);font-size:13px}.stat .icon{width:40px;height:40px;border-radius:12px;background:var(--surface-2);display:grid;place-items:center}.section-title{display:flex;justify-content:space-between;align-items:center;margin:26px 0 12px}.section-title h2{margin:0;font-size:19px}.section-title p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.btn{border:0;border-radius:12px;padding:10px 14px;font-weight:650}.btn-primary{background:var(--primary);color:white;box-shadow:0 5px 14px rgba(10,163,163,.16)}.btn-secondary{background:var(--surface-2);color:var(--primary);border:1px solid #C8EBE8}.btn-outline{background:white;border:1px solid var(--border);color:var(--text)}.btn-danger{background:#fff0f0;color:var(--danger);border:1px solid #f1cccc}.btn:disabled{opacity:.45;cursor:not-allowed}
+.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse}.table th,.table td{text-align:left;padding:13px 12px;border-bottom:1px solid var(--border);font-size:14px}.table th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}.pill{display:inline-flex;padding:5px 9px;border-radius:999px;background:var(--surface-2);font-size:12px;font-weight:650;color:var(--primary)}.pill.als{background:var(--accent-soft);color:var(--accent)}.empty{padding:36px;text-align:center;color:var(--muted)}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:grid;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:13px;font-weight:650}.field input,.field select,.field textarea{width:100%;border:1px solid var(--border);border-radius:11px;padding:11px 12px;background:white;color:var(--text);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary-2);box-shadow:0 0 0 3px rgba(62,118,94,.12)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.muted{color:var(--muted)}
+.patient-header{display:flex;justify-content:space-between;gap:18px;align-items:center}.patient-header h2{margin:0 0 5px}.patient-meta{display:flex;gap:9px;flex-wrap:wrap}.patient-meta span{font-size:12px;background:var(--surface-2);padding:6px 9px;border-radius:999px;color:var(--primary)}
+.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.module-card{border:1px solid var(--border);border-radius:16px;padding:18px;background:white}.module-card h3{margin:0 0 6px}.module-card p{margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.5}
+.instrument-card{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:10px}.instrument-card h3{margin:0 0 4px;font-size:16px}.instrument-card p{margin:0;color:var(--muted);font-size:13px}.instrument-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.instrument-meta span{font-size:11px;background:var(--surface-2);padding:5px 8px;border-radius:999px}
+.steps{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}.step{font-size:12px;border-radius:999px;padding:7px 10px;background:#edf1ee;color:var(--muted)}.step.active{background:var(--primary);color:#fff}.assessment-box{max-width:760px}.question{padding:16px;border:1px solid var(--border);border-radius:14px;margin-bottom:12px}.question strong{display:block;margin-bottom:9px}.score-banner{background:#eef5f0;border:1px solid #cfe1d6;border-radius:16px;padding:18px}.score-banner .score{font-size:36px;font-weight:800;color:var(--primary)}
+.timeline{display:grid;gap:10px}.timeline-item{display:grid;grid-template-columns:120px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--border)}.spark{height:180px;display:flex;align-items:flex-end;gap:18px;padding:18px 8px 8px;border-bottom:1px solid var(--border)}.bar{flex:1;min-width:32px;background:linear-gradient(180deg,#4d876d,#275c45);border-radius:9px 9px 0 0;position:relative}.bar span{position:absolute;top:-24px;width:100%;text-align:center;font-size:12px;font-weight:700}.bar label{position:absolute;bottom:-24px;width:100%;text-align:center;font-size:11px;color:var(--muted)}
+.callout{border-left:4px solid var(--primary);background:#eef5f0;padding:14px 16px;border-radius:0 12px 12px 0;color:#385445;font-size:13px;line-height:1.55}.warning{border-left-color:#b68a39;background:#faf5e8;color:#6e5b32}.toast{position:fixed;right:24px;bottom:24px;background:#173d2f;color:#fff;padding:12px 16px;border-radius:12px;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:none}
+@media(max-width:950px){.app-shell{grid-template-columns:80px 1fr}.brand div:last-child,.nav-item span,.sidebar-note{display:none}.brand{padding:0}.brand-mark{margin:auto}.nav-item{justify-content:center}.grid-4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.app-shell{display:block}.sidebar{position:fixed;z-index:9;bottom:0;top:auto;width:100%;height:auto;padding:8px 10px;display:block}.brand,.sidebar-note{display:none}nav{display:grid;grid-template-columns:repeat(5,1fr)}.nav-item{padding:9px}.nav-item span{display:none}.topbar{padding:18px 16px 10px}.user-chip{display:none}.content{padding:10px 16px 82px}.grid-4,.grid-2,.module-grid,.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.patient-header{align-items:flex-start;flex-direction:column}.timeline-item{grid-template-columns:90px 1fr}.timeline-item>:last-child{grid-column:2}.topbar h1{font-size:23px}}
+
+
+/* NeuroProgress v0.4 — identidade visual derivada da família NeuroTrilha/FisioCare */
+.brand-logo{
+  background:#F0FFFD!important;color:#14A7A0!important;border:1px solid rgba(255,255,255,.32);
+  box-shadow:0 7px 18px rgba(0,0,0,.10);overflow:hidden;padding:6px;
+}
+.brand-logo svg{width:100%;height:100%;display:block}
+.brand-progress{color:#9CE9E2}
+.sidebar{background:linear-gradient(180deg,#087F7B 0%,#086D6B 100%)}
+.nav-item{font-weight:600}
+.nav-item:hover,.nav-item.active{background:rgba(26,188,180,.82);box-shadow:inset 3px 0 0 #BDF4EE}
+.topbar{box-shadow:0 1px 0 rgba(8,127,123,.04)}
+.card,.module-card,.instrument-card,.question{transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.card:hover,.module-card:hover,.instrument-card:hover{border-color:#BDE9E6;box-shadow:0 12px 30px rgba(8,127,123,.10)}
+.module-card{position:relative;overflow:hidden}
+.module-card::after{content:"";position:absolute;right:-28px;top:-28px;width:88px;height:88px;border-radius:50%;background:rgba(10,163,163,.06)}
+.btn-primary:hover{background:#078D88}
+.pill{border:1px solid #CDECEA}
+.score-banner{background:linear-gradient(135deg,#E8F8F6,#F6FCFC)}
+.neuro-logo-lockup{display:flex;align-items:center;gap:12px}
+.neuro-logo-lockup .logo-icon{width:52px;height:52px;border-radius:16px;background:#E6F7F6;color:#0AA3A3;padding:7px}
+.neuro-logo-lockup .logo-icon svg{width:100%;height:100%}
+.neuro-logo-lockup .logo-name{font-size:22px;font-weight:800;letter-spacing:-.02em;color:#173B3A}
+.neuro-logo-lockup .logo-name b{color:#0AA3A3}
+.neuro-logo-lockup .logo-tag{display:block;font-size:12px;color:#6B7280;font-weight:500;margin-top:2px}
+
+
+.svg-ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;display:block}
+.btn .svg-ico{width:17px;height:17px;display:inline-block;vertical-align:-3px;margin-right:7px}
+.sidebar-brand-img{width:54px;height:54px;border-radius:50%;object-fit:cover;background:#fff;border:2px solid rgba(255,255,255,.92);box-shadow:0 5px 18px rgba(0,0,0,.12)}
+.brand{gap:10px}
+.brand strong{font-size:16px}
+.nav-divider{height:1px;background:rgba(255,255,255,.13);margin:4px 8px}
+.nav-caption{font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:#A9DEDA;padding:4px 14px 1px;font-weight:700}
+.logo-hero{display:flex;align-items:center;gap:18px}
+.logo-hero img{width:180px;max-width:34vw;height:auto;border-radius:18px}
+.logo-hero-copy h2{margin:0 0 4px;font-size:22px}.logo-hero-copy p{margin:0;color:var(--muted)}
+.report-toolbar{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-bottom:18px}
+.report-toolbar .field{min-width:280px}
+.metric-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.metric-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px}
+.metric-card .k{font-size:12px;color:var(--muted);margin-bottom:5px}.metric-card .v{font-size:24px;font-weight:800}
+.module-side-card{display:flex;align-items:flex-start;gap:14px}
+.module-side-icon{width:48px;height:48px;border-radius:14px;background:var(--surface-2);color:var(--primary);display:grid;place-items:center;flex:0 0 48px}
+.module-side-icon .svg-ico{width:26px;height:26px}
+@media(max-width:680px){
+  nav{display:flex!important;overflow-x:auto;grid-template-columns:none!important}
+  .nav-item{min-width:58px;flex:0 0 58px}
+  .nav-divider,.nav-caption{display:none}
+  .metric-row{grid-template-columns:repeat(2,1fr)}
+  .logo-hero{align-items:flex-start}.logo-hero img{width:120px}
+}
+
+
+/* NeuroProgress v0.6 — barra lateral alinhada à identidade da logo */
+.sidebar{
+  background:linear-gradient(180deg,#FBFEFD 0%,#F3F9F8 100%)!important;
+  border-right:1px solid #DCEBE8!important;
+  box-shadow:8px 0 24px rgba(10,70,85,.05)!important;
+}
+.brand{
+  border-bottom:1px solid #E0ECEA!important;
+}
+.brand strong{
+  color:#0A3568!important;
+}
+.brand-progress{
+  color:#0AA89F!important;
+}
+.brand span{
+  color:#6B7C83!important;
+}
+.sidebar-brand-img{
+  border:2px solid #D8EEEB!important;
+  box-shadow:0 5px 16px rgba(5,58,91,.08)!important;
+}
+.nav-item{
+  color:#173B50!important;
+  background:transparent!important;
+  border:1px solid transparent!important;
+}
+.nav-item:hover{
+  background:#EAF7F5!important;
+  color:#087E78!important;
+  border-color:#D5ECE8!important;
+}
+.nav-item.active{
+  background:#E5F6F3!important;
+  color:#087E78!important;
+  border-color:#CDE9E5!important;
+  box-shadow:inset 4px 0 0 #0AA89F!important;
+}
+.nav-item.active .nav-ico{
+  color:#087E78!important;
+}
+.nav-divider{
+  background:#DCE9E7!important;
+}
+.nav-caption{
+  color:#7A8A91!important;
+}
+.nav-caption::before{
+  content:"";
+  display:inline-block;
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:#D83A3A;
+  margin-right:7px;
+  vertical-align:1px;
+}
+
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      
+<div class="brand">
+  <img class="sidebar-brand-img" src="data:image/jpeg;base64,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" alt="Símbolo NeuroProgress">
+  <div><strong>Neuro<span class="brand-progress">Progress</span></strong><span>Avaliação & evolução</span></div>
+</div>
+<nav id="nav">
+  <button data-view="dashboard" class="nav-item active"><span class="nav-ico"><svg viewBox="0 0 24 24" class="svg-ico"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M9.5 20v-6h5v6"/></svg></span><span>Início</span></button>
+  <button data-view="patients" class="nav-item"><span class="nav-ico"><svg viewBox="0 0 24 24" class="svg-ico"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.4-3.2 2.3-5 5.5-5s5.1 1.8 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M15.5 14.2c2.8-.5 4.7 1 5 3.8"/></svg></span><span>Pacientes</span></button>
+  <div class="nav-divider"></div>
+  <div class="nav-caption">Módulos clínicos</div>
+  <button data-view="moduleEM" class="nav-item"><span class="nav-ico"><svg viewBox="0 0 24 24" class="svg-ico"><path d="M9.5 4.2A3.3 3.3 0 0 0 4.8 8a3.5 3.5 0 0 0 .3 6.7A3.4 3.4 0 0 0 10 19"/><path d="M14.5 4.2A3.3 3.3 0 0 1 19.2 8a3.5 3.5 0 0 1-.3 6.7A3.4 3.4 0 0 1 14 19"/><path d="M12 4v16M8 9.5c1.8.2 3 1.1 4 2.5M16 9.5c-1.8.2-3 1.1-4 2.5"/></svg></span><span>Módulo EM</span></button>
+  <button data-view="moduleELA" class="nav-item"><span class="nav-ico"><svg viewBox="0 0 24 24" class="svg-ico"><path d="M3 12h4l2.2-5 4.1 10 2.2-5H21"/></svg></span><span>Módulo ELA</span></button>
+  <div class="nav-divider"></div>
+  <button data-view="instruments" class="nav-item"><span class="nav-ico"><svg viewBox="0 0 24 24" class="svg-ico"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4M8.5 10h7M8.5 14h7"/></svg></span><span>Instrumentos</span></button>
+  <button data-view="history" class="nav-item"><span class="nav-ico"><svg viewBox="0 0 24 24" class="svg-ico"><path d="M4 7v5h5"/><path d="M5.5 11A7.5 7.5 0 1 1 7 17.5"/><path d="M12 8v5l3 2"/></svg></span><span>Histórico</span></button>
+  <button data-view="reports" class="nav-item"><span class="nav-ico"><svg viewBox="0 0 24 24" class="svg-ico"><path d="M5 21V10M12 21V4M19 21v-7"/><path d="m4 7 5-4 4 3 7-5"/></svg></span><span>Relatórios</span></button>
+  <button data-view="references" class="nav-item"><span class="nav-ico"><svg viewBox="0 0 24 24" class="svg-ico"><path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H11v17H7.5A3.5 3.5 0 0 0 4 22z"/><path d="M20 5.5A3.5 3.5 0 0 0 16.5 2H13v17h3.5A3.5 3.5 0 0 1 20 22z"/></svg></span><span>Referências</span></button>
+</nav>
+      <div class="sidebar-note">Versão demonstrativa<br>Dados salvos apenas no navegador.</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">Visão geral</h1>
+          <p id="pageSubtitle">Acompanhamento fisioterapêutico longitudinal em EM e ELA</p>
+        </div>
+        <div class="user-chip"><div class="avatar">PA</div><div><strong>Patrick Avelino</strong><span>Fisioterapeuta</span></div></div>
+      </header>
+
+      <section id="content" class="content"></section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script>
+
+const neuroProgressLogo = `
+<div class="neuro-logo-lockup">
+  <div class="logo-icon"><svg viewBox="0 0 64 64" aria-hidden="true">
+  <path d="M31.8 10.5c-7.5-5.8-18.2.4-16.9 9.8-6.9 2.5-8.8 11.5-3.1 16.4-3.4 7.7 3.4 15.8 11.6 13.8 2.7 5.4 10.8 5.8 14.2.9 7.6 2.4 14.9-4.3 12.2-11.9 6.4-4.7 4.7-14.6-2.6-17.1 1.1-8.8-8.2-14.6-15.4-11.9Z"
+        fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M22 19.5c5.8 1.4 7.2 6.2 6.6 10.8M42.4 20.7c-5.3 1.7-6.8 6.1-6.1 10.4M17.8 33.6c5.7-.1 9.6 2.7 11.3 7.4M45.6 34c-5.5-.2-9.2 2.3-11 6.8"
+        fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M23 45.5c4.2-8.6 9.5-15.9 17.7-23.1" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/>
+  <circle cx="22.8" cy="45.7" r="2.9" fill="currentColor"/>
+  <circle cx="40.8" cy="22.2" r="2.9" fill="currentColor"/>
+</svg></div>
+  <div>
+    <div class="logo-name">Neuro<b>Progress</b></div>
+    <span class="logo-tag">Avaliação fisioterapêutica • EM e ELA</span>
+  </div>
+</div>`;
+
+const state = {
+  view: 'dashboard',
+  selectedPatientId: null,
+  selectedCondition: null,
+  selectedInstrument: null,
+  assessmentDraft: {},
+};
+
+const demoPatients = [
+  { id: 'p1', name: 'Maria Souza', birth: '1978-05-14', sex: 'Feminino', condition: 'EM', diagnosisYear: 2019 },
+  { id: 'p2', name: 'Carlos Mendes', birth: '1966-08-02', sex: 'Masculino', condition: 'ELA', diagnosisYear: 2025 },
+];
+
+const instruments = [
+  {
+    id:'em-mob-01', condition:'EM', domain:'Mobilidade',
+    name:'Escala Funcional NeuroProgress – Mobilidade (DEMO)', time:'5–8 min', items:6,
+    note:'Instrumento fictício completo para testar aplicação, cálculo, interpretação e histórico.',
+    objective:'Avaliar, de forma demonstrativa, tarefas relacionadas à mobilidade e independência funcional.',
+    materials:'Cadeira com braços, corredor livre e cronômetro opcional.',
+    scoring:'6 itens pontuados de 0 a 4. Escore total: 0–24 pontos. Maior pontuação representa melhor desempenho neste modelo fictício.',
+    questions:[
+      'Manter-se sentado sem apoio por pelo menos 30 segundos',
+      'Levantar-se de uma cadeira usando os membros superiores apenas se necessário',
+      'Permanecer em pé com segurança por pelo menos 30 segundos',
+      'Caminhar em superfície plana dentro de casa',
+      'Realizar mudança de direção durante a marcha',
+      'Subir um pequeno lance de escadas com ou sem apoio'
+    ]
+  },
+  { id:'em-fat-01', condition:'EM', domain:'Fadiga', name:'Instrumento demonstrativo de fadiga', time:'4–6 min', items:4, note:'Conteúdo fictício; não reproduz instrumento protegido.' },
+  { id:'ela-func-01', condition:'ELA', domain:'Função motora', name:'Instrumento demonstrativo funcional', time:'6–10 min', items:4, note:'Modelo fictício para validar o módulo de ELA.' },
+  { id:'ela-resp-01', condition:'ELA', domain:'Função respiratória', name:'Registro demonstrativo respiratório', time:'3–5 min', items:3, note:'Apenas fluxo prototípico; sem finalidade diagnóstica.' },
+];
+
+const initialAssessments = [
+  {id:'a1', patientId:'p1', instrumentId:'em-mob-01', date:'2026-03-10', score:8, maxScore:12},
+  {id:'a2', patientId:'p1', instrumentId:'em-mob-01', date:'2026-06-15', score:9, maxScore:12},
+  {id:'a3', patientId:'p1', instrumentId:'em-mob-01', date:'2026-09-20', score:10, maxScore:12},
+  {id:'a4', patientId:'p2', instrumentId:'ela-func-01', date:'2026-10-08', score:11, maxScore:16},
+];
+
+function loadPatients(){ return JSON.parse(localStorage.getItem('np_patients') || 'null') || demoPatients; }
+function savePatients(v){ localStorage.setItem('np_patients', JSON.stringify(v)); }
+function loadAssessments(){ return JSON.parse(localStorage.getItem('np_assessments') || 'null') || initialAssessments; }
+function saveAssessments(v){ localStorage.setItem('np_assessments', JSON.stringify(v)); }
+function fmtDate(d){ if(!d) return '—'; return new Date(d+'T12:00:00').toLocaleDateString('pt-BR'); }
+function ageFromBirth(b){ const bd=new Date(b+'T12:00:00'), now=new Date(); let a=now.getFullYear()-bd.getFullYear(); if(now < new Date(now.getFullYear(),bd.getMonth(),bd.getDate())) a--; return a; }
+function instrumentById(id){ return instruments.find(x=>x.id===id); }
+function patientById(id){ return loadPatients().find(x=>x.id===id); }
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200); }
+function setNav(view){ document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.view===view)); }
+function title(t,s){ document.getElementById('pageTitle').textContent=t; document.getElementById('pageSubtitle').textContent=s||''; }
+function go(view, extras={}){ Object.assign(state, extras, {view}); setNav(view); render(); }
+
+function dashboard(){
+  const pats=loadPatients(), ass=loadAssessments();
+  title('Visão geral','Acompanhamento fisioterapêutico longitudinal em EM e ELA');
+  return `
+    <div class="card logo-hero" style="margin-bottom:18px">
+      <img src="data:image/jpeg;base64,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xoP4pfYaqPCRb7L6VLmksYdGnH3YNLWUbUT5GsLjQSHWIwopRyAB5VgGCVbYQTQqYkjlChMsGzRUQBmegiPekQbeolr6u/Bki9HKzT0KUnjJMnegZlnnsb1jKtBqv3UVYdoVHIYhDDGlBK4AAAwCvsNWvrbqTrn60AwWZzGjSklWkscqc2lZkB2j2oYBAz9s6gmS5Bm8AZvVwKqYB7VgtkBh7Kx4KL9KDcXZ36KZ1jtkrJKYIFXnLM5ikbBTcdaJDnxEJTGIMuQ5fwsceaiwdKRvOqylX34ImXGPHb70+dbywioaMR4c21aHqlB5Cshpp+TTq8sTMTi/CixjkB+yoNGAcWrtexEdVQwnO/4Udj2+pjy34Ttm7p8Vjb2KegUTMmGkQYcO/M70tLEA0hq/SITHHjFCAAJvLTkI1llLQw7mY61hRmbo/VQ17kNAJEd7md6Bi4323ar5MYXDypjwEw7lCyMvYpN77LZTjy4ARH+WaevPuHqUxkPlMwe1ZKe0FTsDoPtUmSy4+1Jl0BmWlQHwx193qzEth8a3Js0afwxPgAMLcQDAjig4k/h604BLOFMBmZMqrxqlYqGQQObq/wBlEplanKmiXpWLx/RCiQgWAy/9c//aAAwDAQACAAMAAAAQ88s8ssc888888sc88888888888M88888888888888888888888888A8sc8888888272kx78888888888w888888885GE6+v27/x8888888888888888oy3e88888ZZ88888888w88888856s8qfra2/8a6/888888M888884Cu8eb84e8fQYbn888888M88888qVdi8876TQ68u3AV88888A88888t3lfqnvt9rgns2dB88888w88888nGb6kd95p/8Auki/aPPPPPMPPPPPLX3Pn/vFafDZrnRMPPPPPDPPPPPHPvVp8/vffPL94E5vPPPPMPPPPPLWfO9GO/O6f0JdUBPPPPPAPPPPPLHcgYdhfBTlFqsxv/PPPPAPPPPPPHcASwkYdkj8OH2/PPPPPAPPPPPPLsZAsbes0wdCn/vPPPPPAPPPPPPPLYQYgfDEHLqnfPPPPPPDPPPPPPPPPXAXKwY4D/fPPPPPPPDPPOvNvPPPPLK07T3PPPPPPPPPPPPPMeWPu/Ne9onbuNNNtOuOO8/vMPPAbMYY/MTPecLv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" alt="Logo NeuroProgress aprovada">
+      <div class="logo-hero-copy"><h2>NeuroProgress</h2><p>Plataforma digital para avaliação fisioterapêutica e acompanhamento longitudinal em EM e ELA.</p></div>
+    </div>
+    <div class="grid grid-4">
+      <div class="card stat"><div><div class="label">Pacientes</div><div class="num">${pats.length}</div></div><div class="icon"><svg viewBox="0 0 24 24" class="svg-ico"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.4-3.2 2.3-5 5.5-5s5.1 1.8 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M15.5 14.2c2.8-.5 4.7 1 5 3.8"/></svg></div></div>
+      <div class="card stat"><div><div class="label">Avaliações salvas</div><div class="num">${ass.length}</div></div><div class="icon"><svg viewBox="0 0 24 24" class="svg-ico"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4M8.5 10h7M8.5 14h7"/></svg></div></div>
+      <div class="card stat"><div><div class="label">Módulos clínicos</div><div class="num">2</div></div><div class="icon icon-accent"><svg viewBox="0 0 24 24" class="svg-ico"><path d="M9.5 4.2A3.3 3.3 0 0 0 4.8 8a3.5 3.5 0 0 0 .3 6.7A3.4 3.4 0 0 0 10 19"/><path d="M14.5 4.2A3.3 3.3 0 0 1 19.2 8a3.5 3.5 0 0 1-.3 6.7A3.4 3.4 0 0 1 14 19"/><path d="M12 4v16M8 9.5c1.8.2 3 1.1 4 2.5M16 9.5c-1.8.2-3 1.1-4 2.5"/></svg></div></div>
+      <div class="card stat"><div><div class="label">Instrumentos demo</div><div class="num">${instruments.length}</div></div><div class="icon"><svg viewBox="0 0 24 24" class="svg-ico"><path d="M5 21V10M12 21V4M19 21v-7"/><path d="m4 7 5-4 4 3 7-5"/></svg></div></div>
+    </div>
+    <div class="section-title"><div><h2>Pacientes recentes</h2><p>Selecione um paciente para iniciar ou revisar uma avaliação.</p></div><button class="btn btn-primary" onclick="go('newPatient')"><svg viewBox="0 0 24 24" class="svg-ico"><circle cx="9" cy="8" r="3"/><path d="M3 20c.4-4 2.5-6 6-6s5.6 2 6 6M18 7v6M15 10h6"/></svg>Novo paciente</button></div>
+    <div class="card table-wrap">${patientsTable(pats)}</div>
+    <div class="section-title"><div><h2>Fluxo desta versão</h2></div></div>
+    <div class="card"><div class="steps"><span class="step active">1. Paciente</span><span class="step">2. Módulo EM/ELA</span><span class="step">3. Instrumento</span><span class="step">4. Aplicação</span><span class="step">5. Resultado</span><span class="step">6. Histórico/Relatório</span></div><div class="callout">Nesta versão, os instrumentos são demonstrativos. O objetivo é aprovar a navegação, a estrutura clínica e o registro longitudinal antes de inserir instrumentos reais e suas regras de licenciamento.</div></div>`;
+}
+
+function patientsTable(pats){
+  if(!pats.length) return '<div class="empty">Nenhum paciente cadastrado.</div>';
+  return `<table class="table"><thead><tr><th>Paciente</th><th>Condição</th><th>Idade</th><th>Última avaliação</th><th></th></tr></thead><tbody>${pats.map(p=>{
+    const latest=loadAssessments().filter(a=>a.patientId===p.id).sort((a,b)=>b.date.localeCompare(a.date))[0];
+    return `<tr><td><strong>${p.name}</strong><div class="muted">Diagnóstico informado: ${p.diagnosisYear}</div></td><td><span class="pill ${p.condition==='ELA'?'als':''}">${p.condition}</span></td><td>${ageFromBirth(p.birth)} anos</td><td>${latest?fmtDate(latest.date):'Sem avaliações'}</td><td><button class="btn btn-secondary" onclick="openPatient('${p.id}')"><svg viewBox="0 0 24 24" class="svg-ico"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></svg>Abrir</button></td></tr>`
+  }).join('')}</tbody></table>`;
+}
+
+function patients(){ title('Pacientes','Cadastro e acompanhamento longitudinal'); return `<div class="section-title"><div><h2>Pacientes cadastrados</h2></div><button class="btn btn-primary" onclick="go('newPatient')"><svg viewBox="0 0 24 24" class="svg-ico"><circle cx="9" cy="8" r="3"/><path d="M3 20c.4-4 2.5-6 6-6s5.6 2 6 6M18 7v6M15 10h6"/></svg>Novo paciente</button></div><div class="card table-wrap">${patientsTable(loadPatients())}</div>`; }
+
+function newPatient(){
+  title('Novo paciente','Cadastro mínimo para o protótipo');
+  return `<div class="card assessment-box"><form id="patientForm"><div class="form-grid">
+    <div class="field full"><label>Nome</label><input name="name" required placeholder="Nome do paciente"></div>
+    <div class="field"><label>Data de nascimento</label><input type="date" name="birth" required></div>
+    <div class="field"><label>Sexo</label><select name="sex" required><option value="">Selecione</option><option>Feminino</option><option>Masculino</option><option>Outro / não informado</option></select></div>
+    <div class="field"><label>Condição clínica</label><select name="condition" required><option value="">Selecione</option><option value="EM">Esclerose múltipla (EM)</option><option value="ELA">Esclerose lateral amiotrófica (ELA)</option></select></div>
+    <div class="field"><label>Ano do diagnóstico informado</label><input type="number" name="diagnosisYear" min="1900" max="2100" required></div>
+  </div><div class="actions"><button class="btn btn-primary" type="submit">💾 Salvar paciente</button><button type="button" class="btn btn-outline" onclick="go('patients')">✕ Cancelar</button></div></form></div>`;
+}
+
+function openPatient(id){ state.selectedPatientId=id; state.selectedCondition=patientById(id).condition; go('patientDetail'); }
+function patientDetail(){
+  const p=patientById(state.selectedPatientId); if(!p) return patients();
+  const ass=loadAssessments().filter(a=>a.patientId===p.id).sort((a,b)=>b.date.localeCompare(a.date));
+  title(p.name,`Paciente • ${p.condition==='EM'?'Esclerose múltipla':'Esclerose lateral amiotrófica'}`);
+  return `<div class="card patient-header"><div><h2>${p.name}</h2><div class="patient-meta"><span>${ageFromBirth(p.birth)} anos</span><span>${p.sex}</span><span>${p.condition}</span><span>Diagnóstico informado: ${p.diagnosisYear}</span></div></div><div class="actions" style="margin-top:0">
+  <button class="btn btn-outline" onclick="go('reports',{selectedPatientId:'${p.id}'})"><svg viewBox="0 0 24 24" class="svg-ico"><path d="M5 21V10M12 21V4M19 21v-7"/><path d="m4 7 5-4 4 3 7-5"/></svg>Relatório longitudinal</button>
+  <button class="btn btn-primary" onclick="startAssessment('${p.id}')"><svg viewBox="0 0 24 24" class="svg-ico"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg>Nova avaliação</button></div></div>
+  <div class="grid grid-2" style="margin-top:18px"><div class="card"><h3 style="margin-top:0">Resumo longitudinal</h3>${miniChart(ass)}</div><div class="card"><h3 style="margin-top:0">Últimas avaliações</h3>${assessmentTimeline(ass.slice(0,5))}</div></div>`;
+}
+
+function startAssessment(pid){ state.selectedPatientId=pid; state.selectedCondition=patientById(pid).condition; go('chooseModule'); }
+function chooseModule(){
+  const p=patientById(state.selectedPatientId); title('Nova avaliação',`Paciente: ${p.name}`);
+  return `<div class="steps"><span class="step active">1. Paciente</span><span class="step active">2. Módulo</span><span class="step">3. Instrumento</span><span class="step">4. Aplicação</span><span class="step">5. Resultado</span></div>
+  <div class="module-grid">
+    <div class="module-card"><span class="pill">EM</span><h3>🧠 Módulo Esclerose Múltipla</h3><p>Mobilidade, equilíbrio, marcha, fadiga, membros superiores, cognição e participação.</p><button class="btn btn-primary" ${p.condition!=='EM'?'disabled':''} onclick="chooseCondition('EM')">🧩 Entrar no módulo</button>${p.condition!=='EM'?'<p class="muted" style="margin-top:10px">Paciente cadastrado como ELA.</p>':''}</div>
+    <div class="module-card"><span class="pill als">ELA</span><h3>🧬 Módulo Esclerose Lateral Amiotrófica</h3><p>Função motora, mobilidade, função bulbar, respiratória, atividades e participação.</p><button class="btn btn-primary" ${p.condition!=='ELA'?'disabled':''} onclick="chooseCondition('ELA')">🧩 Entrar no módulo</button>${p.condition!=='ELA'?'<p class="muted" style="margin-top:10px">Paciente cadastrado como EM.</p>':''}</div>
+  </div>`;
+}
+function chooseCondition(c){ state.selectedCondition=c; go('chooseInstrument'); }
+function chooseInstrument(){
+  const p=patientById(state.selectedPatientId), list=instruments.filter(i=>i.condition===state.selectedCondition); title('Selecionar instrumento',`${p.name} • Módulo ${state.selectedCondition}`);
+  return `<div class="steps"><span class="step active">1. Paciente</span><span class="step active">2. Módulo</span><span class="step active">3. Instrumento</span><span class="step">4. Aplicação</span><span class="step">5. Resultado</span></div>
+  <div class="card"><div class="callout warning" style="margin-bottom:16px">Os nomes e itens abaixo são fictícios. Servem apenas para testar o fluxo, o cálculo automático e o histórico.</div>${list.map(i=>instrumentCard(i)).join('')}</div>`;
+}
+function instrumentCard(i){ return `<div class="instrument-card"><div><h3>${i.name}</h3><p>${i.note}</p><div class="instrument-meta"><span>${i.domain}</span><span>${i.time}</span><span>${i.items} itens</span></div></div><button class="btn btn-primary" onclick="openInstrument('${i.id}')"><svg viewBox="0 0 24 24" class="svg-ico"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4M8.5 10h7M8.5 14h7"/></svg>Ver instrumento</button></div>`; }
+function openInstrument(id){ state.selectedInstrument=id; go('instrumentDetail'); }
+function instrumentDetail(){
+  const i=instrumentById(state.selectedInstrument), p=patientById(state.selectedPatientId); title(i.name,`${p.name} • ${i.domain}`);
+  return `<div class="card assessment-box"><div class="patient-meta"><span>${i.condition}</span><span>${i.domain}</span><span>${i.time}</span></div><h2>${i.name}</h2><p class="muted">${i.note}</p>
+  <div class="grid grid-2" style="margin-top:18px"><div><strong>Objetivo</strong><p class="muted">${i.objective||'Registrar de forma padronizada um aspecto funcional e gerar resultado comparável ao longo do tempo.'}</p></div><div><strong>Materiais</strong><p class="muted">${i.materials||'Nenhum material específico nesta versão fictícia.'}</p></div><div><strong>Pontuação</strong><p class="muted">${i.scoring||'Itens de 0 a 4; maior pontuação representa melhor desempenho no exemplo.'}</p></div><div><strong>Licenciamento</strong><p class="muted">Instrumento fictício, criado exclusivamente para validação funcional do protótipo.</p></div></div>
+  <div class="callout" style="margin-top:18px"><strong>Teste recomendado:</strong> use a paciente Maria Souza, responda os 6 itens, calcule o resultado e salve. Depois repita em outra data para visualizar a evolução longitudinal.</div>
+  <div class="actions"><button class="btn btn-primary" onclick="go('assessment')"><svg viewBox="0 0 24 24" class="svg-ico"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg>Iniciar avaliação</button><button class="btn btn-outline" onclick="go('chooseInstrument')">← Voltar</button></div></div>`;
+}
+
+function assessment(){
+  const i=instrumentById(state.selectedInstrument), p=patientById(state.selectedPatientId); title('Aplicação do instrumento',`${p.name} • ${i.name}`);
+  const qs=Array.from({length:i.items},(_,idx)=>{const label=i.questions?.[idx]||`Situação funcional demonstrativa ${idx+1}`;return `<div class="question"><strong>Item ${idx+1} — ${label}</strong><p class="muted" style="margin:8px 0 12px">Selecione a alternativa que melhor representa o desempenho observado nesta aplicação.</p><div class="field"><label>Pontuação</label><select name="q${idx}" required><option value="">Selecione</option><option value="0">0 — não realiza / dependência total</option><option value="1">1 — realiza com assistência importante</option><option value="2">2 — realiza com assistência ou dificuldade moderada</option><option value="3">3 — realiza de forma independente, com dificuldade</option><option value="4">4 — realiza de forma independente e segura</option></select></div></div>`}).join('');
+  return `<div class="steps"><span class="step active">1. Paciente</span><span class="step active">2. Módulo</span><span class="step active">3. Instrumento</span><span class="step active">4. Aplicação</span><span class="step">5. Resultado</span></div><div class="card assessment-box"><form id="assessmentForm"><div class="callout warning" style="margin-bottom:16px">Instrumento fictício para validação do sistema. Não utilizar para decisão clínica.</div><div class="field"><label>Data da avaliação</label><input type="date" name="date" value="${new Date().toISOString().slice(0,10)}" required></div><div style="height:14px"></div>${qs}<div class="actions"><button class="btn btn-primary" type="submit"><svg viewBox="0 0 24 24" class="svg-ico"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 18.5h.01M12 18.5h3.5"/></svg>Calcular resultado</button><button type="button" class="btn btn-outline" onclick="go('instrumentDetail')">✕ Cancelar</button></div></form></div>`;
+}
+
+function result(){
+  const i=instrumentById(state.selectedInstrument), p=patientById(state.selectedPatientId), d=state.assessmentDraft; title('Resultado da avaliação',`${p.name} • ${i.name}`);
+  const pct=Math.round((d.score/d.maxScore)*100);
+  let band='Desempenho reduzido no modelo demonstrativo';
+  if(pct>=75) band='Desempenho funcional elevado no modelo demonstrativo';
+  else if(pct>=50) band='Desempenho funcional intermediário no modelo demonstrativo';
+  return `<div class="steps"><span class="step active">1. Paciente</span><span class="step active">2. Módulo</span><span class="step active">3. Instrumento</span><span class="step active">4. Aplicação</span><span class="step active">5. Resultado</span></div><div class="card assessment-box"><div class="score-banner"><div class="muted">Pontuação demonstrativa</div><div class="score">${d.score} / ${d.maxScore}</div><strong>${pct}% da pontuação máxima</strong></div><div class="callout" style="margin-top:16px"><strong>Interpretação de teste:</strong> ${band}.</div><p class="muted">A faixa acima existe apenas para testar a apresentação do resultado. Ela não corresponde a ponto de corte clínico, diagnóstico ou prognóstico validado.</p><div class="actions"><button class="btn btn-primary" onclick="saveAssessment()"><svg viewBox="0 0 24 24" class="svg-ico"><path d="M5 3h12l2 2v16H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg>Salvar no histórico</button><button class="btn btn-outline" onclick="go('assessment')">✏️ Revisar respostas</button></div></div>`;
+}
+function saveAssessment(){
+  const d=state.assessmentDraft, arr=loadAssessments(); arr.push({id:'a'+Date.now(),patientId:state.selectedPatientId,instrumentId:state.selectedInstrument,date:d.date,score:d.score,maxScore:d.maxScore}); saveAssessments(arr); toast('Avaliação salva no histórico'); go('patientDetail');
+}
+
+function assessmentTimeline(arr){ if(!arr.length) return '<div class="empty">Nenhuma avaliação registrada.</div>'; return `<div class="timeline">${arr.map(a=>{const i=instrumentById(a.instrumentId);return `<div class="timeline-item"><span>${fmtDate(a.date)}</span><div><strong>${i?.name||'Instrumento'}</strong><div class="muted">${i?.domain||''}</div></div><span class="pill">${a.score}/${a.maxScore}</span></div>`}).join('')}</div>`; }
+function miniChart(arr){
+  if(!arr.length) return '<div class="empty">O gráfico aparecerá após as avaliações.</div>';
+  const grouped=arr.slice().sort((a,b)=>a.date.localeCompare(b.date)).slice(-5), max=Math.max(...grouped.map(a=>a.maxScore));
+  return `<div class="spark">${grouped.map(a=>`<div class="bar" style="height:${Math.max(18,(a.score/max)*150)}px"><span>${a.score}</span><label>${new Date(a.date+'T12:00:00').toLocaleDateString('pt-BR',{month:'2-digit',year:'2-digit'})}</label></div>`).join('')}</div><p class="muted" style="font-size:12px">Visualização demonstrativa dos últimos registros.</p>`;
+}
+
+
+function moduleView(condition){
+  const label=condition==='EM'?'Esclerose Múltipla':'Esclerose Lateral Amiotrófica';
+  const icon=condition==='EM'?`<svg viewBox="0 0 24 24" class="svg-ico"><path d="M9.5 4.2A3.3 3.3 0 0 0 4.8 8a3.5 3.5 0 0 0 .3 6.7A3.4 3.4 0 0 0 10 19"/><path d="M14.5 4.2A3.3 3.3 0 0 1 19.2 8a3.5 3.5 0 0 1-.3 6.7A3.4 3.4 0 0 1 14 19"/><path d="M12 4v16M8 9.5c1.8.2 3 1.1 4 2.5M16 9.5c-1.8.2-3 1.1-4 2.5"/></svg>`:`<svg viewBox="0 0 24 24" class="svg-ico"><path d="M3 12h4l2.2-5 4.1 10 2.2-5H21"/></svg>`;
+  title(`Módulo ${condition}`,label);
+  const list=instruments.filter(i=>i.condition===condition);
+  const selected=state.selectedPatientId?patientById(state.selectedPatientId):null;
+  const canStart=selected && selected.condition===condition;
+  return `<div class="card module-side-card">
+    <div class="module-side-icon">${icon}</div>
+    <div style="flex:1"><h2 style="margin:0 0 6px">Módulo ${condition}</h2>
+      <p class="muted" style="margin:0 0 14px">${condition==='EM'?'Mobilidade, equilíbrio, marcha, fadiga, membros superiores, cognição e participação.':'Função motora, mobilidade, função bulbar, respiratória, atividades e participação.'}</p>
+      ${canStart?`<button class="btn btn-primary" onclick="startAssessment('${selected.id}')"><svg viewBox="0 0 24 24" class="svg-ico"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg>Nova avaliação de ${selected.name}</button>`:`<button class="btn btn-secondary" onclick="go('patients')"><svg viewBox="0 0 24 24" class="svg-ico"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.4-3.2 2.3-5 5.5-5s5.1 1.8 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M15.5 14.2c2.8-.5 4.7 1 5 3.8"/></svg>Selecionar paciente para avaliar</button>`}
+    </div>
+  </div>
+  <div class="section-title"><div><h2>Instrumentos do módulo</h2><p>Conteúdo demonstrativo nesta versão.</p></div></div>
+  <div class="card">${list.map(instrumentCard).join('')}</div>`;
+}
+function moduleEMView(){ return moduleView('EM'); }
+function moduleELAView(){ return moduleView('ELA'); }
+
+function instrumentsView(){ title('Instrumentos','Catálogo demonstrativo por condição e domínio'); return `<div class="grid grid-2">${['EM','ELA'].map(c=>`<div class="card"><h2>Módulo ${c}</h2>${instruments.filter(i=>i.condition===c).map(instrumentCard).join('')}</div>`).join('')}</div>`; }
+function historyView(){ const ass=loadAssessments().slice().sort((a,b)=>b.date.localeCompare(a.date)); title('Histórico','Avaliações registradas no protótipo'); return `<div class="card table-wrap"><table class="table"><thead><tr><th>Data</th><th>Paciente</th><th>Módulo</th><th>Instrumento</th><th>Resultado</th></tr></thead><tbody>${ass.map(a=>{const p=patientById(a.patientId),i=instrumentById(a.instrumentId);return `<tr><td>${fmtDate(a.date)}</td><td>${p?.name||'—'}</td><td><span class="pill ${p?.condition==='ELA'?'als':''}">${p?.condition||'—'}</span></td><td>${i?.name||'—'}</td><td><strong>${a.score}/${a.maxScore}</strong></td></tr>`}).join('')}</tbody></table></div>`; }
+
+function reportsView(){
+  const pats=loadPatients();
+  if(!state.selectedPatientId && pats.length) state.selectedPatientId=pats[0].id;
+  const p=patientById(state.selectedPatientId);
+  const ass=p?loadAssessments().filter(a=>a.patientId===p.id).sort((a,b)=>a.date.localeCompare(b.date)):[];
+  title('Relatórios','Acompanhamento longitudinal do paciente');
+  const last=ass.length?ass[ass.length-1]:null;
+  const first=ass.length?ass[0]:null;
+  const variation=(last&&first&&last.maxScore===first.maxScore)?last.score-first.score:null;
+  return `<div class="report-toolbar">
+    <div class="field"><label>Paciente</label><select id="reportPatient" onchange="state.selectedPatientId=this.value; render()">
+      ${pats.map(x=>`<option value="${x.id}" ${x.id===state.selectedPatientId?'selected':''}>${x.name} — ${x.condition}</option>`).join('')}
+    </select></div>
+  </div>
+  ${!p?'<div class="card empty">Cadastre um paciente para visualizar o relatório.</div>':`
+    <div class="card patient-header" style="margin-bottom:18px"><div><h2>${p.name}</h2><div class="patient-meta"><span>${p.condition}</span><span>${ageFromBirth(p.birth)} anos</span><span>Diagnóstico informado: ${p.diagnosisYear}</span></div></div>
+      <button class="btn btn-primary" onclick="startAssessment('${p.id}')"><svg viewBox="0 0 24 24" class="svg-ico"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg>Nova avaliação</button>
+    </div>
+    <div class="metric-row">
+      <div class="metric-card"><div class="k">Avaliações registradas</div><div class="v">${ass.length}</div></div>
+      <div class="metric-card"><div class="k">Última avaliação</div><div class="v" style="font-size:20px">${last?fmtDate(last.date):'—'}</div></div>
+      <div class="metric-card"><div class="k">Último resultado</div><div class="v">${last?`${last.score}/${last.maxScore}`:'—'}</div></div>
+      <div class="metric-card"><div class="k">Variação no período</div><div class="v">${variation===null?'—':(variation>0?'+':'')+variation}</div></div>
+    </div>
+    <div class="grid grid-2">
+      <div class="card"><h3 style="margin-top:0">Evolução longitudinal</h3>${miniChart(ass)}<p class="muted" style="font-size:12px">Nesta versão demonstrativa, o gráfico apresenta os registros disponíveis. Na versão clínica, a comparação será feita por instrumento e domínio, respeitando escalas e direção dos escores.</p></div>
+      <div class="card"><h3 style="margin-top:0">Linha do tempo</h3>${assessmentTimeline(ass.slice().reverse())}</div>
+    </div>
+    <div class="section-title"><div><h2>Resumo para relatório</h2><p>Base para futura exportação em PDF.</p></div></div>
+    <div class="card">
+      <p><strong>Paciente:</strong> ${p.name}</p>
+      <p><strong>Condição:</strong> ${p.condition==='EM'?'Esclerose múltipla':'Esclerose lateral amiotrófica'}</p>
+      <p><strong>Período acompanhado:</strong> ${first?fmtDate(first.date):'—'} a ${last?fmtDate(last.date):'—'}</p>
+      <p><strong>Número de avaliações:</strong> ${ass.length}</p>
+      <div class="callout">O relatório longitudinal deverá apresentar evolução por instrumento, domínio e período, sem transformar automaticamente variações de escore em diagnóstico ou prognóstico.</div>
+    </div>`}
+  `;
+}
+
+function referencesView(){ title('Referências e governança','Área reservada à documentação científica e de licenciamento'); return `<div class="grid grid-2"><div class="card"><h3>🔬 Base científica</h3><p class="muted">Local para vincular artigos, versões brasileiras, propriedades de medida e informações de interpretabilidade de cada instrumento.</p></div><div class="card"><h3>🔐 Licenciamento</h3><p class="muted">Registro de titularidade, condições de uso, necessidade de autorização e permissão para reprodução digital.</p></div><div class="card"><h3>🗂️ Controle de versão</h3><p class="muted">Cada instrumento poderá possuir versão, data de revisão e status: em análise, elegível, autorização necessária, aprovado ou excluído.</p></div><div class="card"><h3>🛡️ Princípio do protótipo</h3><p class="muted">Nenhum conteúdo protegido será incluído automaticamente. A inclusão depende da avaliação científica e das condições de licenciamento.</p></div></div>`; }
+
+function render(){
+  const el=document.getElementById('content');
+  const views={dashboard,patients,newPatient,patientDetail,chooseModule,chooseInstrument,instrumentDetail,assessment,result,moduleEM:moduleEMView,moduleELA:moduleELAView,instruments:instrumentsView,history:historyView,reports:reportsView,references:referencesView};
+  el.innerHTML=(views[state.view]||dashboard)();
+  bindForms();
+}
+function bindForms(){
+  const pf=document.getElementById('patientForm'); if(pf) pf.addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(pf);const p={id:'p'+Date.now(),name:fd.get('name'),birth:fd.get('birth'),sex:fd.get('sex'),condition:fd.get('condition'),diagnosisYear:Number(fd.get('diagnosisYear'))};const pats=loadPatients();pats.push(p);savePatients(pats);toast('Paciente cadastrado');openPatient(p.id);});
+  const af=document.getElementById('assessmentForm'); if(af) af.addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(af),i=instrumentById(state.selectedInstrument);let score=0;for(let x=0;x<i.items;x++) score+=Number(fd.get('q'+x));state.assessmentDraft={date:fd.get('date'),score,maxScore:i.items*4};go('result');});
+}
+
+document.querySelectorAll('.nav-item').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));
+window.go=go; window.openPatient=openPatient; window.startAssessment=startAssessment; window.chooseCondition=chooseCondition; window.openInstrument=openInstrument; window.saveAssessment=saveAssessment;
+render();
+
+</script>
+</body>
+</html>
